@@ -318,7 +318,8 @@ function render(){
  if(location.hash==="#admin"&&uid)main.append(el("div",{class:"note",textContent:"Admin ID: "+uid}));
 }
 render();
-setInterval(()=>{const h=document.querySelector(".hero");if(h)h.replaceWith(heroNode())},60000);
+const wkAtLoad=wkKey(0);
+setInterval(()=>{if(wkKey(0)!==wkAtLoad){location.reload();return}const h=document.querySelector(".hero");if(h)h.replaceWith(heroNode())},60000);
 (async()=>{
  if(firebaseConfig.apiKey.startsWith("PASTE")){err="Setup needed: paste your Firebase config into the file.";render();return}
  try{
