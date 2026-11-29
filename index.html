@@ -4,56 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hostel Booking Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#6a7385;--bd:#dde1e8;--free:#e6f5ea;--freebd:#9fd3ae;--oth:#fde2d0;--othbd:#e5905c;--me:#d5e4ff;--mebd:#5b8def;--acc:#2f6fe4;--accx:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d2128;--tx:#e8ebf1;--mut:#97a0b2;--bd:#323946;--free:#1d3326;--freebd:#3d7a52;--oth:#4a2c1b;--othbd:#c47443;--me:#1f3358;--mebd:#5b8def;--acc:#5b8def;--accx:#0c1018;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171c;--card:#1d2128;--tx:#e8ebf1;--mut:#97a0b2;--bd:#323946;--free:#1d3326;--freebd:#3d7a52;--oth:#4a2c1b;--othbd:#c47443;--me:#1f3358;--mebd:#5b8def;--acc:#5b8def;--accx:#0c1018;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:760px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.who{font-size:13px;color:var(--mut)}
-button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
-button.pri{background:var(--acc);color:var(--accx);border-color:var(--acc);font-weight:600}
-button.sel{background:var(--acc);color:var(--accx);border-color:var(--acc)}
-button:disabled{opacity:.45;cursor:default}
-.tabs,.days,.wk{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
-.tabs button,.days button,.wk button{white-space:nowrap;flex:0 0 auto}
-.days button{text-align:center;line-height:1.2;padding:6px 10px}
-.days small{display:block;color:inherit;opacity:.7}
-.legend{display:flex;gap:12px;font-size:12px;color:var(--mut);margin:6px 0 10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid}
-.free-i{background:var(--free);border-color:var(--freebd)!important}.oth-i{background:var(--oth);border-color:var(--othbd)!important}.me-i{background:var(--me);border-color:var(--mebd)!important}
-.row{display:flex;align-items:stretch;gap:8px;margin-bottom:4px}
-.lbl{width:42px;flex:0 0 42px;font-size:12px;color:var(--mut);padding-top:12px;text-align:right}
-.track{position:relative;flex:1;height:44px;background:var(--free);border:1px solid var(--freebd);border-radius:8px;overflow:hidden;cursor:pointer}
-.track .hint{position:absolute;left:10px;top:12px;font-size:12px;color:var(--mut);pointer-events:none}
-.track.past{opacity:.45;cursor:default;background:var(--bd);border-color:var(--bd)}
-.track.past .hint{display:none}
-.seg{position:absolute;top:0;bottom:0;padding:3px 6px;font-size:12px;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-left:2px solid;border-right:2px solid;cursor:pointer}
-.seg.oth{background:var(--oth);border-color:var(--othbd)}
-.seg.me{background:var(--me);border-color:var(--mebd)}
-.seg b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:14px}
-.card h2{font-size:15px;margin:0 0 6px}
-.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--bd);cursor:pointer;font-size:14px}
-.li:first-of-type{border-top:0}
-.pill{font-size:11px;background:var(--me);border:1px solid var(--mebd);border-radius:20px;padding:0 7px;margin-left:6px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
-.box h3{margin:0;font-size:17px}
-input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
-.two{display:flex;gap:8px}.two>*{flex:1}
-.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:30;display:flex;gap:12px;align-items:center;max-width:92%}
-#toast button{background:transparent;color:inherit;border-color:currentColor;padding:2px 8px}
-.note{font-size:12px;color:var(--mut);margin-top:12px}
-.banner{background:var(--oth);border:1px solid var(--othbd);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
+:root{--bg:#FAF8FF;--card:#fff;--low:#F3F3FE;--cont:#EDEDF9;--high:#E7E7F3;--tx:#191B23;--mut:#434655;--out:#737686;--outv:#C3C6D7;--pri:#004AC6;--onpri:#fff;--free:#DCFCE7;--onfree:#14532D;--dotfree:#006E2D;--book:#FFEDD5;--onbook:#7C2D12;--bookbd:#C04400;--yours:#DBEAFE;--onyours:#1E3A8A;--inv:#2E3039;--oninv:#F0F0FB;--invpri:#B4C5FF;--ok:#7CF994;--err:#BA1A1A;--scrim:rgba(46,48,57,.6);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#11131B;--card:#191B23;--low:#191B23;--cont:#1D1F27;--high:#282A32;--tx:#E1E2ED;--mut:#C3C6D7;--out:#8D90A0;--outv:#434655;--pri:#B4C5FF;--onpri:#002A78;--free:#143322;--onfree:#86EFAC;--dotfree:#62DF7D;--book:#3B1E0D;--onbook:#FDBA74;--bookbd:#FFB599;--yours:#172554;--onyours:#93C5FD;--inv:#E1E2ED;--oninv:#2E3039;--invpri:#0053DB;--ok:#1CA64D;--err:#FFB4AB;--scrim:rgba(12,14,22,.75);color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/20px "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#app{max-width:448px;margin:0 auto;padding-bottom:32px}
+button{font:inherit;font-weight:600;font-size:13px;color:var(--tx);background:var(--low);border:1px solid var(--outv);border-radius:9999px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:opacity .12s ease-out,transform .12s}
+button:active{transform:scale(.96)}button:disabled{cursor:not-allowed}
+button.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-size:14px}
+button.sec{background:var(--high);border-color:var(--high);font-size:14px}
+button.dng{background:transparent;color:var(--err);border-color:var(--err);font-size:14px}
+button.txt{background:transparent;border-color:transparent;color:var(--mut)}
+button.sm{min-height:44px;padding:0 14px}
+.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;font-size:20px;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--outv);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.brand{font:600 16px/22px "Wix Madefor Display",sans-serif;margin:0;letter-spacing:-.2px;white-space:nowrap}
+.hr{display:flex;align-items:center;gap:4px;min-width:0}
+.lang{padding:0 10px;font-size:12px;color:var(--mut);gap:4px}.lang .on{color:var(--pri);font-weight:700}
+.me{display:inline-flex;align-items:center;min-height:44px;padding-left:12px;padding-right:4px;border-radius:9999px;background:var(--yours);color:var(--onyours);font-size:12px;font-weight:600;min-width:0}
+.mt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+.ed{min-height:36px;width:36px;padding:0;background:transparent;border:0;color:inherit}
+.main{padding:16px;display:flex;flex-direction:column;gap:16px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap}
+.chip.act{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.chip.dis{background:var(--high);border-color:var(--high);color:var(--mut)}.chip.dis span{text-decoration:line-through}
+.seg2{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:9999px;background:var(--cont);border:1px solid var(--outv);margin-bottom:12px}
+.seg2 button{border:0;background:transparent;color:var(--mut)}
+.seg2 button.act{background:var(--card);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--mut)}.lg span{display:inline-flex;align-items:center;gap:4px}
+.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tl{display:flex;flex-direction:column;gap:4px}
+.row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
+.lbl{font:500 12px/16px "Red Hat Mono",ui-monospace,monospace;color:var(--mut);font-variant-numeric:tabular-nums}
+.track{position:relative;min-height:44px;border-radius:12px;background:var(--free);color:var(--onfree);overflow:hidden;cursor:pointer;display:flex;align-items:center;padding:0 12px}
+.track .hint{font-size:12px;font-weight:600}
+.track.past{background:var(--high);color:var(--mut);cursor:default}.track.past .hint{font-weight:400}
+.seg{position:absolute;top:0;bottom:0;border-radius:8px;border:1px solid;padding:0 8px;display:flex;flex-direction:column;justify-content:center;text-align:left;overflow:hidden;cursor:pointer;line-height:16px}
+.seg.wide{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:0 12px}
+.seg.oth{background:var(--book);color:var(--onbook);border-color:var(--bookbd)}
+.seg.me{background:var(--yours);color:var(--onyours);border-color:var(--pri)}
+.nm{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font:500 12px/16px "Red Hat Mono",ui-monospace,monospace;white-space:nowrap;opacity:.9}
+.card{background:var(--card);border:1px solid var(--outv);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2{font:600 18px/24px "Wix Madefor Display",sans-serif;margin:0}
+.cnt{font-size:12px;font-weight:600;color:var(--mut)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 8px;border-bottom:1px solid var(--outv);cursor:pointer}.li:last-child{border-bottom:0;padding-bottom:4px}
+.li .tm{font-size:13px;opacity:1;color:var(--tx);margin-right:12px}
+.pill{font-size:12px;font-weight:600;background:var(--yours);color:var(--onyours);border-radius:9999px;padding:4px 8px}
+.note{font-size:12px;color:var(--mut)}.empty{color:var(--mut)}
+.banner{background:var(--book);color:var(--onbook);border:1px solid var(--bookbd);border-radius:12px;padding:8px 12px;font-size:13px}
+.ov{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:40}
+.ov.mid{align-items:center;padding:16px}
+.box{background:var(--card);border-top:1px solid var(--outv);border-radius:24px 24px 0 0;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));width:100%;max-width:448px;display:flex;flex-direction:column;gap:16px;max-height:92vh;overflow:auto;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.ov.mid .box{border:1px solid var(--outv);border-radius:24px;padding:24px;gap:16px}
+.grab{width:40px;height:4px;border-radius:9999px;background:var(--outv);margin:0 auto}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fac{display:inline-flex;align-items:center;gap:4px;color:var(--pri);font-size:13px;font-weight:600}
+.h2{font:700 22px/28px "Wix Madefor Display",sans-serif;letter-spacing:-.2px;margin:4px 0}
+.h1{font:700 28px/34px "Wix Madefor Display",sans-serif;letter-spacing:-.3px;margin:0}
+.sub{margin:0;color:var(--mut);font-size:14px}
+.ic{min-height:44px;width:44px;padding:0;background:var(--high);border-color:var(--high);flex:0 0 auto}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--yours);color:var(--onyours);display:flex;align-items:center;justify-content:center}.avatar span{font-size:22px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.fld>span{font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;color:var(--tx);background:var(--low);border:1px solid var(--outv);border-radius:16px;padding:8px 16px;min-height:44px;width:100%}
+select{font-family:"Red Hat Mono",ui-monospace,monospace;font-weight:500;font-size:13px}
+textarea{padding:12px;font-size:14px;line-height:20px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:transparent}
+.icin{position:relative}.icin span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--out);pointer-events:none}.icin input{padding-left:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{display:flex;justify-content:center;align-items:center;gap:4px;font-size:12px;color:var(--mut);text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--inv);color:var(--oninv);padding:6px 8px 6px 16px;border-radius:9999px;z-index:50;display:flex;gap:8px;align-items:center;max-width:92%;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#toast button{background:transparent;border:0;color:var(--invpri);min-height:44px}
+#toast .okic{color:var(--ok)}
 </style>
 </head>
 <body>
-<div id="app">Loading…</div>
+<div id="app"></div>
 <div id="toast" hidden></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -61,40 +96,40 @@ import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.1
 import {getFirestore,collection,query,where,onSnapshot,doc,getDoc,setDoc,deleteDoc,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCt_TqW5a8fLLONde8z1fOk_lzNzqGUt1g",authDomain:"hostel-bookings-carli.firebaseapp.com",projectId:"hostel-bookings-carli",appId:"1:408029429118:web:61513dac11ac821969472f"};
 let fdb;
-const RES=[["oven","🔥","Oven"],["wash","🧺","Washing machine"],["dryer","🌀","Dryer"],["tv","📺","TV room"],["study","📚","Study room"]];
+const RES=[["oven","microwave"],["wash","local_laundry_service"],["dryer","air"],["tv","tv"],["study","menu_book"]];
 const H0=6,H1=24;
 const DNS={en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],it:["Lun","Mar","Mer","Gio","Ven","Sab","Dom"]};
 let lang;try{lang=localStorage.getItem("hostel_lang")}catch(e){}
 if(lang!=="it"&&lang!=="en")lang=(navigator.language||"en").toLowerCase().startsWith("it")?"it":"en";
 let DN=DNS[lang];
 const L={
-en:{title:"🏠 Hostel Booking",hi:(n,r)=>"Hi "+n+" · Room "+r+" ",notset:"Not set up ",edit:"Edit",setup:"Set name & room",
+en:{title:"Hostel Booking",hi:(n,r)=>"Hi "+n+" · "+r,today:"Today",pasth:"Past",freehint:"Free · tap to book",slots:n=>n+(n===1?" slot":" slots"),swaplbl:"Swap request message",custsub:(n,r)=>"Pick any 15-minute window for "+n+" · Room "+r+".",whosub1:"Add your name and room so neighbours know who booked a slot.",nameL:"Name",roomL:"Room number",notset:"Not set up ",edit:"Edit",setup:"Set name & room",
  r_oven:"Oven",r_wash:"Washing machine",r_dryer:"Dryer",r_tv:"TV room",r_study:"Study room",
  thisw:"This week",nextw:"Next week",free:"Free",booked:"Booked",yours:"Yours",custom:"+ Custom time",
  hint:(a,b)=>"Free · tap to book "+a+"–"+b,none:"Nothing booked yet.",you:"you",roomw:"Room",listh:(r,d)=>r+" · "+d+" bookings",
  note:"Tap a free hour to book it instantly (Undo appears for a few seconds). Tap a booking to see who has it and send a swap request. Everything resets automatically each Monday.",
- who:"Who are you?",whosub:"Entered once, remembered on this device.",phn:"Your name",phr:"Room number",back:"Cancel",save:"Save",undo:"Undo",
+ who:"Who are you?",whosub:"Entered once, remembered on this device.",phn:"e.g. Alex",phr:"e.g. 101",back:"Cancel",save:"Save",undo:"Undo",
  notconn:"Not connected yet.",endafter:"End must be after start.",past:"That time has already passed.",
  clash:(n,r,a,b)=>"Clashes with "+n+" (Room "+r+") "+a+"–"+b,taken:"Just taken by someone else.",
  bookedt:(r,a,b)=>"Booked "+r+" "+a+"–"+b,cantbook:c=>"Could not book ("+c+").",
  msg:(n,me,r,d,t)=>"Hi "+n+", it’s "+(me?me.name+" (room "+me.room+")":"a neighbour")+". Could we swap or share the "+r+" slot on "+d+" "+t+"? Thanks!",
  by:(n,r)=>"Booked by "+n+" · Room "+r,copy:"Copy swap request",copied:"Copied",selcopy:"Select and copy the text",
  cancelb:"Cancel booking",cancelled:"Booking cancelled",cantcancel:"Could not cancel",close:"Close",
- custh:"Custom time · ",from:"From",to:"To",book:"Book",viewonly:"View-only: you can see bookings but not make them.",
+ custh:"Custom time",from:"From",to:"To",book:"Book",viewonly:"View-only: you can see bookings but not make them.",
  connprob:c=>"Connection problem ("+c+")",connfail:c=>"Could not connect ("+c+")."},
-it:{title:"🏠 Prenotazioni Studentato",hi:(n,r)=>"Ciao "+n+" · Stanza "+r+" ",notset:"Non impostato ",edit:"Modifica",setup:"Imposta nome e stanza",
+it:{title:"Prenotazioni",hi:(n,r)=>"Ciao "+n+" · "+r,today:"Oggi",pasth:"Passato",freehint:"Libero · tocca per prenotare",slots:n=>n+(n===1?" prenotazione":" prenotazioni"),swaplbl:"Messaggio di scambio",custsub:(n,r)=>"Scegli un orario a intervalli di 15 minuti per "+n+" · Stanza "+r+".",whosub1:"Inserisci nome e stanza così gli altri sanno chi ha prenotato.",nameL:"Nome",roomL:"Numero stanza",notset:"Non impostato ",edit:"Modifica",setup:"Imposta nome e stanza",
  r_oven:"Forno",r_wash:"Lavatrice",r_dryer:"Asciugatrice",r_tv:"Sala TV",r_study:"Sala studio",
  thisw:"Questa settimana",nextw:"Prossima settimana",free:"Libero",booked:"Prenotato",yours:"Tuo",custom:"+ Orario personalizzato",
  hint:(a,b)=>"Libero · tocca per prenotare "+a+"–"+b,none:"Nessuna prenotazione.",you:"tu",roomw:"Stanza",listh:(r,d)=>r+" · prenotazioni di "+d,
  note:"Tocca un’ora libera per prenotarla subito (per qualche secondo compare Annulla). Tocca una prenotazione per vedere chi l’ha presa e inviare una richiesta di scambio. Tutto si azzera automaticamente ogni lunedì.",
- who:"Chi sei?",whosub:"Si inserisce una sola volta e resta salvato su questo dispositivo.",phn:"Il tuo nome",phr:"Numero stanza",back:"Indietro",save:"Salva",undo:"Annulla",
+ who:"Chi sei?",whosub:"Si inserisce una sola volta e resta salvato su questo dispositivo.",phn:"es. Alex",phr:"es. 101",back:"Indietro",save:"Salva",undo:"Annulla",
  notconn:"Non ancora connesso.",endafter:"La fine deve essere dopo l’inizio.",past:"Quell’orario è già passato.",
  clash:(n,r,a,b)=>"Si sovrappone a "+n+" (stanza "+r+") "+a+"–"+b,taken:"Appena prenotato da un’altra persona.",
  bookedt:(r,a,b)=>"Prenotato: "+r+" "+a+"–"+b,cantbook:c=>"Impossibile prenotare ("+c+").",
  msg:(n,me,r,d,t)=>"Ciao "+n+", sono "+(me?me.name+" (stanza "+me.room+")":"un vicino")+". Possiamo scambiare o condividere lo slot di "+r+" di "+d+" "+t+"? Grazie!",
  by:(n,r)=>"Prenotato da "+n+" · Stanza "+r,copy:"Copia richiesta di scambio",copied:"Copiato",selcopy:"Seleziona e copia il testo",
  cancelb:"Annulla prenotazione",cancelled:"Prenotazione annullata",cantcancel:"Impossibile annullare",close:"Chiudi",
- custh:"Orario personalizzato · ",from:"Dalle",to:"Alle",book:"Prenota",viewonly:"Solo lettura: puoi vedere le prenotazioni ma non farne.",
+ custh:"Orario personalizzato",from:"Dalle",to:"Alle",book:"Prenota",viewonly:"Solo lettura: puoi vedere le prenotazioni ma non farne.",
  connprob:c=>"Problema di connessione ("+c+")",connfail:c=>"Impossibile connettersi ("+c+")."}};
 const t=(k,...a)=>{const v=L[lang][k];return typeof v==="function"?v(...a):v};
 function setLang(l){lang=l;DN=DNS[l];try{localStorage.setItem("hostel_lang",l)}catch(e){}document.documentElement.lang=l;render()}
@@ -115,20 +150,29 @@ function dayDate(o,i){const d=monday(o);d.setDate(d.getDate()+i);return d}
 function isPast(o,i,endMin){const d=dayDate(o,i);d.setMinutes(endMin);return d<=new Date()}
 const rName=k=>t("r_"+k);
 
-function toast(msg,undo){const t=$("toast");t.hidden=false;t.textContent="";t.append(msg);
- if(undo)t.append(el("button",{textContent:t("undo"),onclick:()=>{undo();t.hidden=true}}));
- clearTimeout(toast.t);toast.t=setTimeout(()=>{t.hidden=true},6000)}
-function modal(nodes){const ov=el("div",{class:"ov",onclick:e=>{if(e.target===ov)ov.remove()}},[el("div",{class:"box"},nodes)]);document.body.append(ov);return ov}
-
+const ic=(n,c)=>{const x=el("span",{class:"material-symbols-outlined"+(c?" "+c:""),textContent:n});x.setAttribute("aria-hidden","true");return x};
+const icn=k=>RES.find(r=>r[0]===k)[1];
+const mon=d=>d.toLocaleDateString(lang==="it"?"it-IT":"en-GB",{month:"short"});
+function toast(msg,undo,ok){const bar=$("toast");bar.hidden=false;bar.textContent="";
+ if(ok)bar.append(ic("check_circle","okic"));bar.append(el("span",{textContent:msg}));
+ if(undo)bar.append(el("button",{textContent:t("undo"),onclick:()=>{undo();bar.hidden=true}}));
+ else bar.style.paddingRight="16px";
+ if(undo)bar.style.paddingRight="";
+ clearTimeout(toast.t);toast.t=setTimeout(()=>{bar.hidden=true},6000)}
+function modal(nodes,mid){const ov=el("div",{class:"ov"+(mid?" mid":""),onclick:e=>{if(e.target===ov)ov.remove()}},[el("div",{class:"box"},nodes)]);document.body.append(ov);return ov}
 function askMe(cb){
  const n=el("input",{placeholder:t("phn"),value:me?me.name:"",maxLength:30});
  const r=el("input",{placeholder:t("phr"),value:me?me.room:"",maxLength:10});
- const ov=modal([el("h3",{textContent:t("who")}),el("div",{class:"who",textContent:t("whosub")}),n,r,
-  el("div",{class:"btns"},[el("button",{textContent:t("back"),onclick:()=>ov.remove()}),el("button",{class:"pri",textContent:t("save"),onclick:()=>{
-   if(!n.value.trim()||!r.value.trim()){n.focus();return}
-   me={name:n.value.trim(),room:r.value.trim()};try{localStorage.setItem("hostel_me",JSON.stringify(me))}catch(e){}
-   ov.remove();render();if(cb)cb()}})])]);n.focus()}
-
+ const save=()=>{if(!n.value.trim()||!r.value.trim()){(n.value.trim()?r:n).focus();return}
+  me={name:n.value.trim(),room:r.value.trim()};try{localStorage.setItem("hostel_me",JSON.stringify(me))}catch(e){}
+  ov.remove();render();if(cb)cb()};
+ const kids=[el("div",{class:"avatar"},[ic("person")]),el("h2",{class:"h1",textContent:t("who")}),el("p",{class:"sub",textContent:t("whosub1")}),
+  el("label",{class:"fld"},[el("span",{textContent:t("nameL")}),n]),
+  el("label",{class:"fld"},[el("span",{textContent:t("roomL")}),el("div",{class:"icin"},[ic("door_front"),r])]),
+  el("button",{class:"pri",textContent:t("save"),onclick:save})];
+ if(me)kids.push(el("button",{class:"txt",textContent:t("back"),onclick:()=>ov.remove()}));
+ kids.push(el("div",{class:"foot"},[ic("devices"),el("span",{textContent:t("whosub")})]));
+ const ov=modal(kids,true);n.focus()}
 function clash(s,e,exceptId){return bookings.find(b=>b.res===res&&b.wk===wkKey(off)&&b.day===day&&b.id!==exceptId&&b.s<e&&s<b.e)}
 
 async function book(s,e){
@@ -142,69 +186,78 @@ async function book(s,e){
  try{
   if((await getDoc(ref)).exists()){toast(t("taken"));return}
   await setDoc(ref,{res,wk:wkKey(off),day,s,e,name:me.name,room:me.room,uid,at:Date.now(),exp:Timestamp.fromDate(xd)});
-  toast(t("bookedt",rName(res),fm(s),fm(e)),()=>deleteDoc(ref));
+  toast(t("bookedt",rName(res),fm(s),fm(e)),()=>deleteDoc(ref),true);
  }catch(x){toast(t("cantbook",x.code||"error"))}
 }
 
 function detail(b){
- const msg=t("msg",b.name,me,rName(b.res).toLowerCase(),DN[b.day],fm(b.s)+"–"+fm(b.e));
- const ta=el("textarea",{rows:3,value:msg,readOnly:true});
- const kids=[el("h3",{textContent:rName(b.res)+" · "+DN[b.day]+" "+fm(b.s)+"–"+fm(b.e)}),
-  el("div",{textContent:t("by",b.name,b.room)}),ta,
-  el("div",{class:"btns"},[])];
- const bt=kids[3];
- bt.append(el("button",{textContent:t("copy"),onclick:async()=>{try{await navigator.clipboard.writeText(msg);toast(t("copied"))}catch(e){ta.select();toast(t("selcopy"))}}}));
- if((uid&&b.uid===uid)||isAdmin)bt.append(el("button",{textContent:t("cancelb"),onclick:async()=>{try{await deleteDoc(doc(fdb,"bookings",b.id));ov.remove();toast(t("cancelled"))}catch(e){toast(t("cantcancel"))}}}));
- bt.append(el("button",{class:"pri",textContent:t("close"),onclick:()=>ov.remove()}));
+ const own=uid&&b.uid===uid,d=new Date(b.wk+"T00:00:00");d.setDate(d.getDate()+b.day);
+ const ta=el("textarea",{rows:3,value:t("msg",b.name,me,rName(b.res).toLowerCase(),DN[b.day],fm(b.s)+"–"+fm(b.e))});
+ const kids=[el("div",{class:"grab"}),el("div",{class:"shead"},[el("div",{},[
+   el("div",{class:"fac"},[ic(icn(b.res)),el("span",{textContent:rName(b.res)})]),
+   el("h2",{class:"h2",textContent:DN[b.day]+" "+d.getDate()+" "+mon(d)+" · "+fm(b.s)+" – "+fm(b.e)}),
+   el("p",{class:"sub",textContent:t("by",b.name,b.room)})]),
+  el("button",{class:"ic",title:t("close"),onclick:()=>ov.remove()},[ic("close")])])];
+ if(!own)kids.push(el("label",{class:"fld"},[el("span",{textContent:t("swaplbl")}),ta]),
+  el("button",{class:"pri",onclick:async()=>{try{await navigator.clipboard.writeText(ta.value);toast(t("copied"),null,true)}catch(e){ta.select();toast(t("selcopy"))}}},[ic("content_copy"),t("copy")]));
+ if(own||isAdmin)kids.push(el("button",{class:"dng",textContent:t("cancelb"),onclick:async()=>{try{await deleteDoc(doc(fdb,"bookings",b.id));ov.remove();toast(t("cancelled"),null,true)}catch(e){toast(t("cantcancel"))}}}));
+ kids.push(el("button",{class:"sec",textContent:t("close"),onclick:()=>ov.remove()}));
  const ov=modal(kids);
 }
-
+function opts(from,to,sel){const x=el("select",{});for(let m=from;m<=to;m+=15){const o=el("option",{value:m,textContent:m===1440?"24:00":fm(m)});if(m===sel)o.selected=true;x.append(o)}return x}
 function custom(s0,e0){
  const now=new Date(),r=Math.ceil((now.getHours()*60+now.getMinutes())/15)*15;
  const s=s0!=null?s0:Math.max(H0*60,Math.min(r,H1*60-60)),e=e0!=null?e0:s+60;
- const a=el("input",{type:"time",step:900,value:fm(s)}),b=el("input",{type:"time",step:900,value:fm(e===1440?1439:e)});
- const ov=modal([el("h3",{textContent:t("custh")+rName(res)}),el("div",{class:"who",textContent:DN[day]+" "+dayDate(off,day).getDate()}),
-  el("div",{class:"two"},[el("label",{},[t("from"),a]),el("label",{},[t("to"),b])]),
-  el("div",{class:"btns"},[el("button",{textContent:t("back"),onclick:()=>ov.remove()}),el("button",{class:"pri",textContent:t("book"),onclick:()=>{
-   let ee=tm(b.value);if(ee===1439)ee=1440;ov.remove();book(tm(a.value),ee)}})])]);
+ const a=opts(H0*60,H1*60-15,s),b=opts(H0*60+15,H1*60,Math.min(e,1440));
+ a.onchange=()=>{if(+b.value<=+a.value)b.value=Math.min(+a.value+60,1440)};
+ const dd=dayDate(off,day);
+ const ov=modal([el("div",{class:"grab"}),el("div",{class:"shead"},[el("div",{},[
+   el("div",{class:"fac"},[ic(icn(res)),el("span",{textContent:rName(res)+" · "+DN[day]+" "+dd.getDate()+" "+mon(dd)})]),
+   el("h2",{class:"h2",textContent:t("custh")}),el("p",{class:"sub",textContent:t("custsub",me.name,me.room)})]),
+  el("button",{class:"ic",title:t("close"),onclick:()=>ov.remove()},[ic("close")])]),
+  el("div",{class:"two"},[el("label",{class:"fld"},[el("span",{textContent:t("from")}),a]),el("label",{class:"fld"},[el("span",{textContent:t("to")}),b])]),
+  el("button",{class:"pri",textContent:t("book"),onclick:()=>{ov.remove();book(+a.value,+b.value)}})]);
 }
-
 function render(){
  const root=$("app");root.textContent="";
- const top=el("div",{class:"top"},[el("h1",{textContent:t("title")}),
-  el("div",{class:"who"},[me?t("hi",me.name,me.room):t("notset"),el("button",{textContent:me?t("edit"):t("setup"),onclick:()=>askMe()})," ",el("button",{textContent:lang==="it"?"EN":"IT",title:"Language / Lingua",onclick:()=>setLang(lang==="it"?"en":"it")})])]);
- root.append(top);
- if(err)root.append(el("div",{class:"banner",textContent:err}));
- else if(ready&&!canWrite)root.append(el("div",{class:"banner",textContent:t("viewonly")}));
- const tabs=el("div",{class:"tabs"},RES.map(r=>el("button",{class:r[0]===res?"sel":"",textContent:r[1]+" "+t("r_"+r[0]),onclick:()=>{res=r[0];render()}})));
- const wk=el("div",{class:"wk"},[0,1].map(o=>el("button",{class:o===off?"sel":"",textContent:t(o?"nextw":"thisw"),onclick:()=>{off=o;if(o)day=0;else day=(new Date().getDay()+6)%7;render()}}))); 
- const days=el("div",{class:"days"},DN.map((n,i)=>{const dd=dayDate(off,i);const bt=el("button",{class:i===day?"sel":"",disabled:isPast(off,i,1440),onclick:()=>{day=i;render()}},[n,el("small",{textContent:dd.getDate()+"/"+(dd.getMonth()+1)})]);return bt}));
- root.append(tabs,wk,days);
- root.append(el("div",{class:"legend"},[el("span",{},[el("i",{class:"free-i"}),t("free")]),el("span",{},[el("i",{class:"oth-i"}),t("booked")]),el("span",{},[el("i",{class:"me-i"}),t("yours")]),
-  el("button",{class:"pri",textContent:t("custom"),onclick:()=>(me?custom():askMe(()=>custom()))})]));
+ root.append(el("header",{class:"hdr"},[el("h1",{class:"brand",textContent:t("title")}),el("div",{class:"hr"},[
+  el("button",{class:"lang",title:"Language / Lingua",onclick:()=>setLang(lang==="it"?"en":"it")},[el("span",{class:lang==="it"?"on":"",textContent:"IT"}),"|",el("span",{class:lang==="en"?"on":"",textContent:"EN"})]),
+  me?el("span",{class:"me"},[el("span",{class:"mt",textContent:t("hi",me.name,me.room)}),el("button",{class:"ed",title:t("edit"),onclick:()=>askMe()},[ic("edit")])]):el("button",{class:"pri sm",textContent:t("setup"),onclick:()=>askMe()})])]));
+ const main=el("main",{class:"main"});root.append(main);
+ if(err)main.append(el("div",{class:"banner",textContent:err}));
+ else if(ready&&!canWrite)main.append(el("div",{class:"banner",textContent:t("viewonly")}));
+ const todayIdx=(new Date().getDay()+6)%7;
+ main.append(el("div",{class:"scroll"},RES.map(r=>el("button",{class:"chip"+(r[0]===res?" act":""),onclick:()=>{res=r[0];render()}},[ic(r[1]),t("r_"+r[0])]))));
+ main.append(el("section",{},[
+  el("div",{class:"seg2"},[0,1].map(o=>el("button",{class:o===off?"act":"",textContent:t(o?"nextw":"thisw"),onclick:()=>{off=o;day=o?0:todayIdx;render()}}))),
+  el("div",{class:"scroll"},DN.map((n,i)=>{const dd=dayDate(off,i),past=isPast(off,i,1440);
+   return el("button",{class:"chip"+(i===day?" act":"")+(past?" dis":""),disabled:past,onclick:()=>{day=i;render()}},[el("span",{textContent:n+" "+dd.getDate()+(off===0&&i===todayIdx?" · "+t("today"):"")})])}))]));
+ main.append(el("div",{class:"legend"},[el("div",{class:"lg"},[
+   el("span",{},[el("i",{style:"background:var(--dotfree)"}),t("free")]),el("span",{},[el("i",{style:"background:var(--bookbd)"}),t("booked")]),el("span",{},[el("i",{style:"background:var(--pri)"}),t("yours")])]),
+  el("button",{class:"pri",onclick:()=>(me?custom():askMe(()=>custom()))},[ic("add"),t("custom").replace(/^\+\s*/,"")])]));
  const wk0=wkKey(off);
  const mine=bookings.filter(b=>b.res===res&&b.wk===wk0&&b.day===day).sort((a,b)=>a.s-b.s);
+ const tl=el("section",{class:"tl"});
  for(let h=H0;h<H1;h++){
   const hs=h*60,he=hs+60,past=isPast(off,day,he);
-  const tr=el("div",{class:"track"+(past?" past":"")},[]);
+  const tr=el("div",{class:"track"+(past?" past":"")});
   const inH=mine.filter(b=>b.s<he&&hs<b.e);
-  if(!inH.length&&!past)tr.append(el("span",{class:"hint",textContent:t("hint",fm(hs),fm(he))}));
-  inH.forEach(b=>{const a=Math.max(b.s,hs),z=Math.min(b.e,he);
-   const own=uid&&b.uid===uid;
-   const s=el("div",{class:"seg "+(own?"me":"oth"),title:b.name+" · "+t("roomw")+" "+b.room+" · "+fm(b.s)+"–"+fm(b.e),onclick:ev=>{ev.stopPropagation();detail(b)}},[el("b",{textContent:b.name+" · "+b.room})]);
-   if(b.s>=hs)s.append(fm(b.s)+"–"+fm(b.e));
-   s.style.left=((a-hs)/60*100)+"%";s.style.width=((z-a)/60*100)+"%";tr.append(s)});
+  if(!inH.length)tr.append(el("span",{class:"hint",textContent:past?t("pasth"):t("freehint")}));
+  inH.forEach(b=>{const a=Math.max(b.s,hs),z=Math.min(b.e,he),w=(z-a)/60,own=uid&&b.uid===uid;
+   const sg=el("div",{class:"seg "+(own?"me":"oth")+(w>=.7?" wide":""),title:b.name+" · "+t("roomw")+" "+b.room+" · "+fm(b.s)+"–"+fm(b.e),onclick:ev=>{ev.stopPropagation();detail(b)}},[el("span",{class:"nm",textContent:b.name+" · "+b.room})]);
+   if(b.s>=hs&&w>=.4)sg.append(el("span",{class:"tm",textContent:fm(b.s)+"–"+fm(b.e)}));
+   sg.style.left=((a-hs)/60*100)+"%";sg.style.width=(w*100)+"%";tr.append(sg)});
   if(!past)tr.onclick=()=>{inH.length?(me?custom(hs,he):askMe(()=>custom(hs,he))):book(hs,he)};
-  root.append(el("div",{class:"row"},[el("div",{class:"lbl",textContent:fm(hs)}),tr]));
+  tl.append(el("div",{class:"row"},[el("div",{class:"lbl",textContent:fm(hs)}),tr]));
  }
- const card=el("div",{class:"card"},[el("h2",{textContent:t("listh",rName(res),DN[day])})]);
- if(!mine.length)card.append(el("div",{class:"who",textContent:t("none")}));
- mine.forEach(b=>card.append(el("div",{class:"li",onclick:()=>detail(b)},[el("span",{},[fm(b.s)+"–"+fm(b.e)+"  "]),
-  el("span",{},[b.name+" · "+t("roomw")+" "+b.room,(uid&&b.uid===uid)?el("span",{class:"pill",textContent:t("you")}):""])])));
- root.append(card,el("div",{class:"note",textContent:t("note")}));
- if(location.hash==="#admin"&&uid)root.append(el("div",{class:"note",textContent:"Admin ID: "+uid}));
+ main.append(tl);
+ const card=el("article",{class:"card"},[el("header",{},[el("h2",{textContent:t("listh",rName(res),DN[day])}),el("span",{class:"cnt",textContent:t("slots",mine.length)})])]);
+ if(!mine.length)card.append(el("div",{class:"empty",textContent:t("none")}));
+ mine.forEach(b=>card.append(el("div",{class:"li",onclick:()=>detail(b)},[el("div",{},[el("span",{class:"tm",textContent:fm(b.s)+"–"+fm(b.e)}),b.name+" · "+t("roomw")+" "+b.room]),
+  (uid&&b.uid===uid)?el("span",{class:"pill",textContent:t("you")}):""])));
+ main.append(card,el("div",{class:"note",textContent:t("note")}));
+ if(location.hash==="#admin"&&uid)main.append(el("div",{class:"note",textContent:"Admin ID: "+uid}));
 }
-
 render();
 (async()=>{
  if(firebaseConfig.apiKey.startsWith("PASTE")){err="Setup needed: paste your Firebase config into the file.";render();return}
