@@ -62,7 +62,44 @@ import {getFirestore,collection,query,where,onSnapshot,doc,getDoc,setDoc,deleteD
 const firebaseConfig={apiKey:"AIzaSyCt_TqW5a8fLLONde8z1fOk_lzNzqGUt1g",authDomain:"hostel-bookings-carli.firebaseapp.com",projectId:"hostel-bookings-carli",appId:"1:408029429118:web:61513dac11ac821969472f"};
 let fdb;
 const RES=[["oven","🔥","Oven"],["wash","🧺","Washing machine"],["dryer","🌀","Dryer"],["tv","📺","TV room"],["study","📚","Study room"]];
-const H0=6,H1=24,DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const H0=6,H1=24;
+const DNS={en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],it:["Lun","Mar","Mer","Gio","Ven","Sab","Dom"]};
+let lang;try{lang=localStorage.getItem("hostel_lang")}catch(e){}
+if(lang!=="it"&&lang!=="en")lang=(navigator.language||"en").toLowerCase().startsWith("it")?"it":"en";
+let DN=DNS[lang];
+const L={
+en:{title:"🏠 Hostel Booking",hi:(n,r)=>"Hi "+n+" · Room "+r+" ",notset:"Not set up ",edit:"Edit",setup:"Set name & room",
+ r_oven:"Oven",r_wash:"Washing machine",r_dryer:"Dryer",r_tv:"TV room",r_study:"Study room",
+ thisw:"This week",nextw:"Next week",free:"Free",booked:"Booked",yours:"Yours",custom:"+ Custom time",
+ hint:(a,b)=>"Free · tap to book "+a+"–"+b,none:"Nothing booked yet.",you:"you",roomw:"Room",listh:(r,d)=>r+" · "+d+" bookings",
+ note:"Tap a free hour to book it instantly (Undo appears for a few seconds). Tap a booking to see who has it and send a swap request. Everything resets automatically each Monday.",
+ who:"Who are you?",whosub:"Entered once, remembered on this device.",phn:"Your name",phr:"Room number",back:"Cancel",save:"Save",undo:"Undo",
+ notconn:"Not connected yet.",endafter:"End must be after start.",past:"That time has already passed.",
+ clash:(n,r,a,b)=>"Clashes with "+n+" (Room "+r+") "+a+"–"+b,taken:"Just taken by someone else.",
+ bookedt:(r,a,b)=>"Booked "+r+" "+a+"–"+b,cantbook:c=>"Could not book ("+c+").",
+ msg:(n,me,r,d,t)=>"Hi "+n+", it’s "+(me?me.name+" (room "+me.room+")":"a neighbour")+". Could we swap or share the "+r+" slot on "+d+" "+t+"? Thanks!",
+ by:(n,r)=>"Booked by "+n+" · Room "+r,copy:"Copy swap request",copied:"Copied",selcopy:"Select and copy the text",
+ cancelb:"Cancel booking",cancelled:"Booking cancelled",cantcancel:"Could not cancel",close:"Close",
+ custh:"Custom time · ",from:"From",to:"To",book:"Book",viewonly:"View-only: you can see bookings but not make them.",
+ connprob:c=>"Connection problem ("+c+")",connfail:c=>"Could not connect ("+c+")."},
+it:{title:"🏠 Prenotazioni Studentato",hi:(n,r)=>"Ciao "+n+" · Stanza "+r+" ",notset:"Non impostato ",edit:"Modifica",setup:"Imposta nome e stanza",
+ r_oven:"Forno",r_wash:"Lavatrice",r_dryer:"Asciugatrice",r_tv:"Sala TV",r_study:"Sala studio",
+ thisw:"Questa settimana",nextw:"Prossima settimana",free:"Libero",booked:"Prenotato",yours:"Tuo",custom:"+ Orario personalizzato",
+ hint:(a,b)=>"Libero · tocca per prenotare "+a+"–"+b,none:"Nessuna prenotazione.",you:"tu",roomw:"Stanza",listh:(r,d)=>r+" · prenotazioni di "+d,
+ note:"Tocca un’ora libera per prenotarla subito (per qualche secondo compare Annulla). Tocca una prenotazione per vedere chi l’ha presa e inviare una richiesta di scambio. Tutto si azzera automaticamente ogni lunedì.",
+ who:"Chi sei?",whosub:"Si inserisce una sola volta e resta salvato su questo dispositivo.",phn:"Il tuo nome",phr:"Numero stanza",back:"Indietro",save:"Salva",undo:"Annulla",
+ notconn:"Non ancora connesso.",endafter:"La fine deve essere dopo l’inizio.",past:"Quell’orario è già passato.",
+ clash:(n,r,a,b)=>"Si sovrappone a "+n+" (stanza "+r+") "+a+"–"+b,taken:"Appena prenotato da un’altra persona.",
+ bookedt:(r,a,b)=>"Prenotato: "+r+" "+a+"–"+b,cantbook:c=>"Impossibile prenotare ("+c+").",
+ msg:(n,me,r,d,t)=>"Ciao "+n+", sono "+(me?me.name+" (stanza "+me.room+")":"un vicino")+". Possiamo scambiare o condividere lo slot di "+r+" di "+d+" "+t+"? Grazie!",
+ by:(n,r)=>"Prenotato da "+n+" · Stanza "+r,copy:"Copia richiesta di scambio",copied:"Copiato",selcopy:"Seleziona e copia il testo",
+ cancelb:"Annulla prenotazione",cancelled:"Prenotazione annullata",cantcancel:"Impossibile annullare",close:"Chiudi",
+ custh:"Orario personalizzato · ",from:"Dalle",to:"Alle",book:"Prenota",viewonly:"Solo lettura: puoi vedere le prenotazioni ma non farne.",
+ connprob:c=>"Problema di connessione ("+c+")",connfail:c=>"Impossibile connettersi ("+c+")."}};
+const t=(k,...a)=>{const v=L[lang][k];return typeof v==="function"?v(...a):v};
+function setLang(l){lang=l;DN=DNS[l];try{localStorage.setItem("hostel_lang",l)}catch(e){}document.documentElement.lang=l;render()}
+document.documentElement.lang=lang;
+
 let res="oven",off=0,day=(new Date().getDay()+6)%7,bookings=[],db=null,uid=null,canWrite=false,isAdmin=false,ready=false,err="",me=null;
 try{me=JSON.parse(localStorage.getItem("hostel_me")||"null")}catch(e){}
 
@@ -76,18 +113,18 @@ const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const wkKey=o=>ymd(monday(o));
 function dayDate(o,i){const d=monday(o);d.setDate(d.getDate()+i);return d}
 function isPast(o,i,endMin){const d=dayDate(o,i);d.setMinutes(endMin);return d<=new Date()}
-const rName=k=>RES.find(r=>r[0]===k)[2];
+const rName=k=>t("r_"+k);
 
 function toast(msg,undo){const t=$("toast");t.hidden=false;t.textContent="";t.append(msg);
- if(undo)t.append(el("button",{textContent:"Undo",onclick:()=>{undo();t.hidden=true}}));
+ if(undo)t.append(el("button",{textContent:t("undo"),onclick:()=>{undo();t.hidden=true}}));
  clearTimeout(toast.t);toast.t=setTimeout(()=>{t.hidden=true},6000)}
 function modal(nodes){const ov=el("div",{class:"ov",onclick:e=>{if(e.target===ov)ov.remove()}},[el("div",{class:"box"},nodes)]);document.body.append(ov);return ov}
 
 function askMe(cb){
- const n=el("input",{placeholder:"Your name",value:me?me.name:"",maxLength:30});
- const r=el("input",{placeholder:"Room number",value:me?me.room:"",maxLength:10});
- const ov=modal([el("h3",{textContent:"Who are you?"}),el("div",{class:"who",textContent:"Entered once, remembered on this device."}),n,r,
-  el("div",{class:"btns"},[el("button",{textContent:"Cancel",onclick:()=>ov.remove()}),el("button",{class:"pri",textContent:"Save",onclick:()=>{
+ const n=el("input",{placeholder:t("phn"),value:me?me.name:"",maxLength:30});
+ const r=el("input",{placeholder:t("phr"),value:me?me.room:"",maxLength:10});
+ const ov=modal([el("h3",{textContent:t("who")}),el("div",{class:"who",textContent:t("whosub")}),n,r,
+  el("div",{class:"btns"},[el("button",{textContent:t("back"),onclick:()=>ov.remove()}),el("button",{class:"pri",textContent:t("save"),onclick:()=>{
    if(!n.value.trim()||!r.value.trim()){n.focus();return}
    me={name:n.value.trim(),room:r.value.trim()};try{localStorage.setItem("hostel_me",JSON.stringify(me))}catch(e){}
    ov.remove();render();if(cb)cb()}})])]);n.focus()}
@@ -95,30 +132,30 @@ function askMe(cb){
 function clash(s,e,exceptId){return bookings.find(b=>b.res===res&&b.wk===wkKey(off)&&b.day===day&&b.id!==exceptId&&b.s<e&&s<b.e)}
 
 async function book(s,e){
- if(!canWrite){toast("Not connected yet.");return}
+ if(!canWrite){toast(t("notconn"));return}
  if(!me){askMe(()=>book(s,e));return}
- if(e<=s){toast("End must be after start.");return}
- if(isPast(off,day,e)){toast("That time has already passed.");return}
- const c=clash(s,e);if(c){toast("Clashes with "+c.name+" (Room "+c.room+") "+fm(c.s)+"–"+fm(c.e));return}
+ if(e<=s){toast(t("endafter"));return}
+ if(isPast(off,day,e)){toast(t("past"));return}
+ const c=clash(s,e);if(c){toast(t("clash",c.name,c.room,fm(c.s),fm(c.e)));return}
  const ref=doc(fdb,"bookings",res+"_"+wkKey(off)+"_"+day+"_"+s);
  const xd=dayDate(off,6);xd.setDate(xd.getDate()+8);
  try{
-  if((await getDoc(ref)).exists()){toast("Just taken by someone else.");return}
+  if((await getDoc(ref)).exists()){toast(t("taken"));return}
   await setDoc(ref,{res,wk:wkKey(off),day,s,e,name:me.name,room:me.room,uid,at:Date.now(),exp:Timestamp.fromDate(xd)});
-  toast("Booked "+rName(res)+" "+fm(s)+"–"+fm(e),()=>deleteDoc(ref));
- }catch(x){toast("Could not book ("+(x.code||"error")+").")}
+  toast(t("bookedt",rName(res),fm(s),fm(e)),()=>deleteDoc(ref));
+ }catch(x){toast(t("cantbook",x.code||"error"))}
 }
 
 function detail(b){
- const msg="Hi "+b.name+", it’s "+(me?me.name+" (room "+me.room+")":"a neighbour")+". Could we swap or share the "+rName(b.res).toLowerCase()+" slot on "+DN[b.day]+" "+fm(b.s)+"–"+fm(b.e)+"? Thanks!";
+ const msg=t("msg",b.name,me,rName(b.res).toLowerCase(),DN[b.day],fm(b.s)+"–"+fm(b.e));
  const ta=el("textarea",{rows:3,value:msg,readOnly:true});
  const kids=[el("h3",{textContent:rName(b.res)+" · "+DN[b.day]+" "+fm(b.s)+"–"+fm(b.e)}),
-  el("div",{textContent:"Booked by "+b.name+" · Room "+b.room}),ta,
+  el("div",{textContent:t("by",b.name,b.room)}),ta,
   el("div",{class:"btns"},[])];
  const bt=kids[3];
- bt.append(el("button",{textContent:"Copy swap request",onclick:async()=>{try{await navigator.clipboard.writeText(msg);toast("Copied")}catch(e){ta.select();toast("Select and copy the text")}}}));
- if((uid&&b.uid===uid)||isAdmin)bt.append(el("button",{textContent:"Cancel booking",onclick:async()=>{try{await deleteDoc(doc(fdb,"bookings",b.id));ov.remove();toast("Booking cancelled")}catch(e){toast("Could not cancel")}}}));
- bt.append(el("button",{class:"pri",textContent:"Close",onclick:()=>ov.remove()}));
+ bt.append(el("button",{textContent:t("copy"),onclick:async()=>{try{await navigator.clipboard.writeText(msg);toast(t("copied"))}catch(e){ta.select();toast(t("selcopy"))}}}));
+ if((uid&&b.uid===uid)||isAdmin)bt.append(el("button",{textContent:t("cancelb"),onclick:async()=>{try{await deleteDoc(doc(fdb,"bookings",b.id));ov.remove();toast(t("cancelled"))}catch(e){toast(t("cantcancel"))}}}));
+ bt.append(el("button",{class:"pri",textContent:t("close"),onclick:()=>ov.remove()}));
  const ov=modal(kids);
 }
 
@@ -126,45 +163,45 @@ function custom(s0,e0){
  const now=new Date(),r=Math.ceil((now.getHours()*60+now.getMinutes())/15)*15;
  const s=s0!=null?s0:Math.max(H0*60,Math.min(r,H1*60-60)),e=e0!=null?e0:s+60;
  const a=el("input",{type:"time",step:900,value:fm(s)}),b=el("input",{type:"time",step:900,value:fm(e===1440?1439:e)});
- const ov=modal([el("h3",{textContent:"Custom time · "+rName(res)}),el("div",{class:"who",textContent:DN[day]+" "+dayDate(off,day).getDate()}),
-  el("div",{class:"two"},[el("label",{},["From",a]),el("label",{},["To",b])]),
-  el("div",{class:"btns"},[el("button",{textContent:"Cancel",onclick:()=>ov.remove()}),el("button",{class:"pri",textContent:"Book",onclick:()=>{
+ const ov=modal([el("h3",{textContent:t("custh")+rName(res)}),el("div",{class:"who",textContent:DN[day]+" "+dayDate(off,day).getDate()}),
+  el("div",{class:"two"},[el("label",{},[t("from"),a]),el("label",{},[t("to"),b])]),
+  el("div",{class:"btns"},[el("button",{textContent:t("back"),onclick:()=>ov.remove()}),el("button",{class:"pri",textContent:t("book"),onclick:()=>{
    let ee=tm(b.value);if(ee===1439)ee=1440;ov.remove();book(tm(a.value),ee)}})])]);
 }
 
 function render(){
  const root=$("app");root.textContent="";
- const top=el("div",{class:"top"},[el("h1",{textContent:"🏠 Hostel Booking"}),
-  el("div",{class:"who"},[me?("Hi "+me.name+" · Room "+me.room+" "):"Not set up ",el("button",{textContent:me?"Edit":"Set name & room",onclick:()=>askMe()})])]);
+ const top=el("div",{class:"top"},[el("h1",{textContent:t("title")}),
+  el("div",{class:"who"},[me?t("hi",me.name,me.room):t("notset"),el("button",{textContent:me?t("edit"):t("setup"),onclick:()=>askMe()})," ",el("button",{textContent:lang==="it"?"EN":"IT",title:"Language / Lingua",onclick:()=>setLang(lang==="it"?"en":"it")})])]);
  root.append(top);
  if(err)root.append(el("div",{class:"banner",textContent:err}));
- else if(ready&&!canWrite)root.append(el("div",{class:"banner",textContent:"View-only: you can see bookings but not make them."}));
- const tabs=el("div",{class:"tabs"},RES.map(r=>el("button",{class:r[0]===res?"sel":"",textContent:r[1]+" "+r[2],onclick:()=>{res=r[0];render()}})));
- const wk=el("div",{class:"wk"},[0,1].map(o=>el("button",{class:o===off?"sel":"",textContent:o?"Next week":"This week",onclick:()=>{off=o;if(o)day=0;else day=(new Date().getDay()+6)%7;render()}}))); 
+ else if(ready&&!canWrite)root.append(el("div",{class:"banner",textContent:t("viewonly")}));
+ const tabs=el("div",{class:"tabs"},RES.map(r=>el("button",{class:r[0]===res?"sel":"",textContent:r[1]+" "+t("r_"+r[0]),onclick:()=>{res=r[0];render()}})));
+ const wk=el("div",{class:"wk"},[0,1].map(o=>el("button",{class:o===off?"sel":"",textContent:t(o?"nextw":"thisw"),onclick:()=>{off=o;if(o)day=0;else day=(new Date().getDay()+6)%7;render()}}))); 
  const days=el("div",{class:"days"},DN.map((n,i)=>{const dd=dayDate(off,i);const bt=el("button",{class:i===day?"sel":"",disabled:isPast(off,i,1440),onclick:()=>{day=i;render()}},[n,el("small",{textContent:dd.getDate()+"/"+(dd.getMonth()+1)})]);return bt}));
  root.append(tabs,wk,days);
- root.append(el("div",{class:"legend"},[el("span",{},[el("i",{class:"free-i"}),"Free"]),el("span",{},[el("i",{class:"oth-i"}),"Booked"]),el("span",{},[el("i",{class:"me-i"}),"Yours"]),
-  el("button",{class:"pri",textContent:"+ Custom time",onclick:()=>(me?custom():askMe(()=>custom()))})]));
+ root.append(el("div",{class:"legend"},[el("span",{},[el("i",{class:"free-i"}),t("free")]),el("span",{},[el("i",{class:"oth-i"}),t("booked")]),el("span",{},[el("i",{class:"me-i"}),t("yours")]),
+  el("button",{class:"pri",textContent:t("custom"),onclick:()=>(me?custom():askMe(()=>custom()))})]));
  const wk0=wkKey(off);
  const mine=bookings.filter(b=>b.res===res&&b.wk===wk0&&b.day===day).sort((a,b)=>a.s-b.s);
  for(let h=H0;h<H1;h++){
   const hs=h*60,he=hs+60,past=isPast(off,day,he);
   const tr=el("div",{class:"track"+(past?" past":"")},[]);
   const inH=mine.filter(b=>b.s<he&&hs<b.e);
-  if(!inH.length&&!past)tr.append(el("span",{class:"hint",textContent:"Free · tap to book "+fm(hs)+"–"+fm(he)}));
+  if(!inH.length&&!past)tr.append(el("span",{class:"hint",textContent:t("hint",fm(hs),fm(he))}));
   inH.forEach(b=>{const a=Math.max(b.s,hs),z=Math.min(b.e,he);
    const own=uid&&b.uid===uid;
-   const s=el("div",{class:"seg "+(own?"me":"oth"),title:b.name+" · Room "+b.room+" · "+fm(b.s)+"–"+fm(b.e),onclick:ev=>{ev.stopPropagation();detail(b)}},[el("b",{textContent:b.name+" · "+b.room})]);
+   const s=el("div",{class:"seg "+(own?"me":"oth"),title:b.name+" · "+t("roomw")+" "+b.room+" · "+fm(b.s)+"–"+fm(b.e),onclick:ev=>{ev.stopPropagation();detail(b)}},[el("b",{textContent:b.name+" · "+b.room})]);
    if(b.s>=hs)s.append(fm(b.s)+"–"+fm(b.e));
    s.style.left=((a-hs)/60*100)+"%";s.style.width=((z-a)/60*100)+"%";tr.append(s)});
   if(!past)tr.onclick=()=>{inH.length?(me?custom(hs,he):askMe(()=>custom(hs,he))):book(hs,he)};
   root.append(el("div",{class:"row"},[el("div",{class:"lbl",textContent:fm(hs)}),tr]));
  }
- const card=el("div",{class:"card"},[el("h2",{textContent:rName(res)+" · "+DN[day]+" bookings"})]);
- if(!mine.length)card.append(el("div",{class:"who",textContent:"Nothing booked yet."}));
+ const card=el("div",{class:"card"},[el("h2",{textContent:t("listh",rName(res),DN[day])})]);
+ if(!mine.length)card.append(el("div",{class:"who",textContent:t("none")}));
  mine.forEach(b=>card.append(el("div",{class:"li",onclick:()=>detail(b)},[el("span",{},[fm(b.s)+"–"+fm(b.e)+"  "]),
-  el("span",{},[b.name+" · Room "+b.room,(uid&&b.uid===uid)?el("span",{class:"pill",textContent:"you"}):""])])));
- root.append(card,el("div",{class:"note",textContent:"Tap a free hour to book it instantly (Undo appears for a few seconds). Tap a booking to see who has it and send a swap request. Everything resets automatically each Monday."}));
+  el("span",{},[b.name+" · "+t("roomw")+" "+b.room,(uid&&b.uid===uid)?el("span",{class:"pill",textContent:t("you")}):""])])));
+ root.append(card,el("div",{class:"note",textContent:t("note")}));
  if(location.hash==="#admin"&&uid)root.append(el("div",{class:"note",textContent:"Admin ID: "+uid}));
 }
 
@@ -178,8 +215,8 @@ render();
   canWrite=true;
   onSnapshot(query(collection(fdb,"bookings"),where("wk","in",[wkKey(0),wkKey(1)])),
    sn=>{ready=true;err="";bookings=sn.docs.map(d=>({id:d.id,...d.data()}));render()},
-   e=>{err="Connection problem ("+(e.code||"error")+")";render()});
- }catch(e){err="Could not connect ("+(e.code||"error")+").";render()}
+   e=>{err=t("connprob",e.code||"error");render()});
+ }catch(e){err=t("connfail",e.code||"error");render()}
 })();
 </script>
 </body>
