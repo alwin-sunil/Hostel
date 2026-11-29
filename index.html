@@ -41,7 +41,7 @@ button.sm{min-height:44px;padding:0 14px}
 .lg{display:flex;gap:12px;font-size:12px;color:var(--mut)}.lg span{display:inline-flex;align-items:center;gap:4px}
 .lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .tl{display:flex;flex-direction:column;gap:4px}
-.row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
+.row{scroll-margin-top:72px;display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
 .lbl{font:500 12px/16px "Red Hat Mono",ui-monospace,monospace;color:var(--mut);font-variant-numeric:tabular-nums}
 .track{position:relative;min-height:44px;border-radius:12px;background:var(--free);color:var(--onfree);overflow:hidden;cursor:pointer;display:flex;align-items:center;padding:0 12px}
 .track .hint{font-size:12px;font-weight:600}
@@ -97,7 +97,7 @@ import {getFirestore,collection,query,where,onSnapshot,doc,getDoc,setDoc,deleteD
 const firebaseConfig={apiKey:"AIzaSyCt_TqW5a8fLLONde8z1fOk_lzNzqGUt1g",authDomain:"hostel-bookings-carli.firebaseapp.com",projectId:"hostel-bookings-carli",appId:"1:408029429118:web:61513dac11ac821969472f"};
 let fdb;
 const RES=[["oven","microwave"],["wash","local_laundry_service"],["dryer","air"],["tv","tv"],["study","menu_book"]];
-const H0=6,H1=24;
+const H0=0,H1=24;let needScroll=true;
 const DNS={en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],it:["Lun","Mar","Mer","Gio","Ven","Sab","Dom"]};
 let lang;try{lang=localStorage.getItem("hostel_lang")}catch(e){}
 if(lang!=="it"&&lang!=="en")lang=(navigator.language||"en").toLowerCase().startsWith("it")?"it":"en";
@@ -229,9 +229,9 @@ function render(){
  const todayIdx=(new Date().getDay()+6)%7;
  main.append(el("div",{class:"scroll"},RES.map(r=>el("button",{class:"chip"+(r[0]===res?" act":""),onclick:()=>{res=r[0];render()}},[ic(r[1]),t("r_"+r[0])]))));
  main.append(el("section",{},[
-  el("div",{class:"seg2"},[0,1].map(o=>el("button",{class:o===off?"act":"",textContent:t(o?"nextw":"thisw"),onclick:()=>{off=o;day=o?0:todayIdx;render()}}))),
+  el("div",{class:"seg2"},[0,1].map(o=>el("button",{class:o===off?"act":"",textContent:t(o?"nextw":"thisw"),onclick:()=>{off=o;day=o?0:todayIdx;needScroll=true;render()}}))),
   el("div",{class:"scroll"},DN.map((n,i)=>{const dd=dayDate(off,i),past=isPast(off,i,1440);
-   return el("button",{class:"chip"+(i===day?" act":"")+(past?" dis":""),disabled:past,onclick:()=>{day=i;render()}},[el("span",{textContent:n+" "+dd.getDate()+(off===0&&i===todayIdx?" · "+t("today"):"")})])}))]));
+   return el("button",{class:"chip"+(i===day?" act":"")+(past?" dis":""),disabled:past,onclick:()=>{day=i;needScroll=true;render()}},[el("span",{textContent:n+" "+dd.getDate()+(off===0&&i===todayIdx?" · "+t("today"):"")})])}))]));
  main.append(el("div",{class:"legend"},[el("div",{class:"lg"},[
    el("span",{},[el("i",{style:"background:var(--dotfree)"}),t("free")]),el("span",{},[el("i",{style:"background:var(--bookbd)"}),t("booked")]),el("span",{},[el("i",{style:"background:var(--pri)"}),t("yours")])]),
   el("button",{class:"pri",onclick:()=>(me?custom():askMe(()=>custom()))},[ic("add"),t("custom").replace(/^\+\s*/,"")])]));
@@ -248,7 +248,7 @@ function render(){
    if(b.s>=hs&&w>=.4)sg.append(el("span",{class:"tm",textContent:fm(b.s)+"–"+fm(b.e)}));
    sg.style.left=((a-hs)/60*100)+"%";sg.style.width=(w*100)+"%";tr.append(sg)});
   if(!past)tr.onclick=()=>{inH.length?(me?custom(hs,he):askMe(()=>custom(hs,he))):book(hs,he)};
-  tl.append(el("div",{class:"row"},[el("div",{class:"lbl",textContent:fm(hs)}),tr]));
+  const rw=el("div",{class:"row"},[el("div",{class:"lbl",textContent:fm(hs)}),tr]);rw.dataset.h=h;tl.append(rw);
  }
  main.append(tl);
  const card=el("article",{class:"card"},[el("header",{},[el("h2",{textContent:t("listh",rName(res),DN[day])}),el("span",{class:"cnt",textContent:t("slots",mine.length)})])]);
@@ -256,6 +256,7 @@ function render(){
  mine.forEach(b=>card.append(el("div",{class:"li",onclick:()=>detail(b)},[el("div",{},[el("span",{class:"tm",textContent:fm(b.s)+"–"+fm(b.e)}),b.name+" · "+t("roomw")+" "+b.room]),
   (uid&&b.uid===uid)?el("span",{class:"pill",textContent:t("you")}):""])));
  main.append(card,el("div",{class:"note",textContent:t("note")}));
+ if(needScroll){needScroll=false;const hh=(off===0&&day===todayIdx)?Math.max(new Date().getHours()-1,0):7;const tg=document.querySelector('.row[data-h="'+hh+'"]');if(tg&&tg.scrollIntoView)setTimeout(()=>tg.scrollIntoView({block:"start"}),0)}
  if(location.hash==="#admin"&&uid)main.append(el("div",{class:"note",textContent:"Admin ID: "+uid}));
 }
 render();
