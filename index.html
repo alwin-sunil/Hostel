@@ -22,7 +22,7 @@ button.dng{background:transparent;color:var(--err);border-color:var(--err);font-
 button.txt{background:transparent;border-color:transparent;color:var(--mut)}
 button.sm{min-height:44px;padding:0 14px}
 .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;font-size:20px;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
-.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--outv);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:4px}
 .brand{font:600 16px/22px "Wix Madefor Display",sans-serif;margin:0;letter-spacing:-.2px;white-space:nowrap}
 .hr{display:flex;align-items:center;gap:4px;min-width:0}
 .lang{padding:0 10px;font-size:12px;color:var(--mut);gap:4px}.lang .on{color:var(--pri);font-weight:700}
@@ -59,6 +59,20 @@ button.sm{min-height:44px;padding:0 14px}
 .li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 8px;border-bottom:1px solid var(--outv);cursor:pointer}.li:last-child{border-bottom:0;padding-bottom:4px}
 .li .tm{font-size:13px;opacity:1;color:var(--tx);margin-right:12px}
 .pill{font-size:12px;font-weight:600;background:var(--yours);color:var(--onyours);border-radius:9999px;padding:4px 8px}
+.hero{background:var(--card);border:1px solid var(--outv);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.hh{display:flex;align-items:center;gap:12px}
+.hic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.hic.fre{background:var(--free);color:var(--onfree)}.hic.use{background:var(--book);color:var(--onbook)}
+.ht{display:flex;flex-direction:column}.hn{font:600 18px/24px "Wix Madefor Display",sans-serif}.hs{font-size:13px;font-weight:600}.hs.fre{color:var(--dotfree)}.hs.use{color:var(--bookbd)}
+.nn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nc{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--low);border-radius:16px;padding:12px}
+.k{font-size:12px;font-weight:600;color:var(--mut)}.v{font-size:14px;color:var(--mut)}
+button.who2{background:transparent;border:0;padding:0;min-height:0;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;border-radius:8px}
+.nm2{font-size:14px;font-weight:600;color:var(--tx);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who2 .tm{color:var(--mut)}
+.nf{display:flex;flex-direction:column;gap:2px}
+.big{font:700 28px/34px "Wix Madefor Display",sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+button.wide2{width:100%}
+.dayh{font:600 18px/24px "Wix Madefor Display",sans-serif;margin:0}
+.tlc{background:var(--card);border:1px solid var(--outv);border-radius:24px;padding:12px}
 .note{font-size:12px;color:var(--mut)}.empty{color:var(--mut)}
 .banner{background:var(--book);color:var(--onbook);border:1px solid var(--bookbd);border-radius:12px;padding:8px 12px;font-size:13px}
 .ov{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:40}
@@ -103,7 +117,7 @@ let lang;try{lang=localStorage.getItem("hostel_lang")}catch(e){}
 if(lang!=="it"&&lang!=="en")lang=(navigator.language||"en").toLowerCase().startsWith("it")?"it":"en";
 let DN=DNS[lang];
 const L={
-en:{title:"Hostel Booking",hi:(n,r)=>"Hi "+n+" · "+r,today:"Today",pasth:"Past",freehint:"Free · tap to book",slots:n=>n+(n===1?" slot":" slots"),swaplbl:"Swap request message",custsub:(n,r)=>"Pick any 15-minute window for "+n+" · Room "+r+".",whosub1:"Add your name and room so neighbours know who booked a slot.",nameL:"Name",roomL:"Room number",notset:"Not set up ",edit:"Edit",setup:"Set name & room",
+en:{title:"Hostel Booking",nowL:"Now",nextL:"Next",freenow:"Free now",inuse:"In use",nonext:"No upcoming bookings",nextfree:"Next free slot",booknext:"Book next free hour",noslot:"No free hour found",tomorrow:"Tomorrow",overn:"Overnight? Pick an end time after midnight (e.g. 23:30 → 00:30) and it books both days.",toofar:"Overnight bookings on the last day of next week aren’t supported yet.",hi:(n,r)=>"Hi "+n+" · "+r,today:"Today",pasth:"Past",freehint:"Free · tap to book",slots:n=>n+(n===1?" slot":" slots"),swaplbl:"Swap request message",custsub:(n,r)=>"Pick any 15-minute window for "+n+" · Room "+r+".",whosub1:"Add your name and room so neighbours know who booked a slot.",nameL:"Name",roomL:"Room number",notset:"Not set up ",edit:"Edit",setup:"Set name & room",
  r_oven:"Oven",r_wash:"Washing machine",r_dryer:"Dryer",r_tv:"TV room",r_study:"Study room",
  thisw:"This week",nextw:"Next week",free:"Free",booked:"Booked",yours:"Yours",custom:"+ Custom time",
  hint:(a,b)=>"Free · tap to book "+a+"–"+b,none:"Nothing booked yet.",you:"you",roomw:"Room",listh:(r,d)=>r+" · "+d+" bookings",
@@ -117,7 +131,7 @@ en:{title:"Hostel Booking",hi:(n,r)=>"Hi "+n+" · "+r,today:"Today",pasth:"Past"
  cancelb:"Cancel booking",cancelled:"Booking cancelled",cantcancel:"Could not cancel",close:"Close",
  custh:"Custom time",from:"From",to:"To",book:"Book",viewonly:"View-only: you can see bookings but not make them.",
  connprob:c=>"Connection problem ("+c+")",connfail:c=>"Could not connect ("+c+")."},
-it:{title:"Prenotazioni",hi:(n,r)=>"Ciao "+n+" · "+r,today:"Oggi",pasth:"Passato",freehint:"Libero · tocca per prenotare",slots:n=>n+(n===1?" prenotazione":" prenotazioni"),swaplbl:"Messaggio di scambio",custsub:(n,r)=>"Scegli un orario a intervalli di 15 minuti per "+n+" · Stanza "+r+".",whosub1:"Inserisci nome e stanza così gli altri sanno chi ha prenotato.",nameL:"Nome",roomL:"Numero stanza",notset:"Non impostato ",edit:"Modifica",setup:"Imposta nome e stanza",
+it:{title:"Prenotazioni",nowL:"Adesso",nextL:"Dopo",freenow:"Libero ora",inuse:"In uso",nonext:"Nessuna prenotazione in arrivo",nextfree:"Prossimo slot libero",booknext:"Prenota la prossima ora libera",noslot:"Nessuna ora libera",tomorrow:"Domani",overn:"Di notte? Scegli una fine dopo mezzanotte (es. 23:30 → 00:30) e prenota entrambi i giorni.",toofar:"Le prenotazioni notturne dell’ultimo giorno della prossima settimana non sono ancora supportate.",hi:(n,r)=>"Ciao "+n+" · "+r,today:"Oggi",pasth:"Passato",freehint:"Libero · tocca per prenotare",slots:n=>n+(n===1?" prenotazione":" prenotazioni"),swaplbl:"Messaggio di scambio",custsub:(n,r)=>"Scegli un orario a intervalli di 15 minuti per "+n+" · Stanza "+r+".",whosub1:"Inserisci nome e stanza così gli altri sanno chi ha prenotato.",nameL:"Nome",roomL:"Numero stanza",notset:"Non impostato ",edit:"Modifica",setup:"Imposta nome e stanza",
  r_oven:"Forno",r_wash:"Lavatrice",r_dryer:"Asciugatrice",r_tv:"Sala TV",r_study:"Sala studio",
  thisw:"Questa settimana",nextw:"Prossima settimana",free:"Libero",booked:"Prenotato",yours:"Tuo",custom:"+ Orario personalizzato",
  hint:(a,b)=>"Libero · tocca per prenotare "+a+"–"+b,none:"Nessuna prenotazione.",you:"tu",roomw:"Stanza",listh:(r,d)=>r+" · prenotazioni di "+d,
@@ -190,6 +204,24 @@ async function book(s,e){
  }catch(x){toast(t("cantbook",x.code||"error"))}
 }
 
+async function bookNight(s,e){
+ if(!canWrite){toast(t("notconn"));return}
+ if(!me){askMe(()=>bookNight(s,e));return}
+ let nd=day+1,o2=off;if(nd>6){if(off>=1){toast(t("toofar"));return}nd=0;o2=1}
+ if(isPast(off,day,1440)){toast(t("past"));return}
+ const w1=wkKey(off),w2=wkKey(o2);
+ const c=bookings.find(b=>b.res===res&&((b.wk===w1&&b.day===day&&b.e>s)||(b.wk===w2&&b.day===nd&&b.s<e)));
+ if(c){toast(t("clash",c.name,c.room,fm(c.s),fm(c.e)));return}
+ const mk=(w,dy,a,z,wo)=>{const xd=dayDate(wo,6);xd.setDate(xd.getDate()+8);
+  return [doc(fdb,"bookings",res+"_"+w+"_"+dy+"_"+a),{res,wk:w,day:dy,s:a,e:z,name:me.name,room:me.room,uid,at:Date.now(),exp:Timestamp.fromDate(xd)}]};
+ const [r1,p1]=mk(w1,day,s,1440,off),[r2,p2]=mk(w2,nd,0,e,o2);
+ try{
+  if((await getDoc(r1)).exists()||(await getDoc(r2)).exists()){toast(t("taken"));return}
+  await setDoc(r1,p1);
+  try{await setDoc(r2,p2)}catch(x){await deleteDoc(r1);throw x}
+  toast(t("bookedt",rName(res),fm(s),fm(e)),async()=>{await deleteDoc(r1);await deleteDoc(r2)},true);
+ }catch(x){toast(t("cantbook",x.code||"error"))}
+}
 function detail(b){
  const own=uid&&b.uid===uid,d=new Date(b.wk+"T00:00:00");d.setDate(d.getDate()+b.day);
  const ta=el("textarea",{rows:3,value:t("msg",b.name,me,rName(b.res).toLowerCase(),DN[b.day],fm(b.s)+"–"+fm(b.e))});
@@ -216,7 +248,31 @@ function custom(s0,e0){
    el("h2",{class:"h2",textContent:t("custh")}),el("p",{class:"sub",textContent:t("custsub",me.name,me.room)})]),
   el("button",{class:"ic",title:t("close"),onclick:()=>ov.remove()},[ic("close")])]),
   el("div",{class:"two"},[el("label",{class:"fld"},[el("span",{textContent:t("from")}),a]),el("label",{class:"fld"},[el("span",{textContent:t("to")}),b])]),
-  el("button",{class:"pri",textContent:t("book"),onclick:()=>{ov.remove();book(+a.value,+b.value)}})]);
+  el("p",{class:"note",textContent:t("overn")}),
+  el("button",{class:"pri",textContent:t("book"),onclick:()=>{const f=+a.value,g=+b.value;ov.remove();if(g<f&&f>=1080&&g<=600)bookNight(f,g);else book(f,g)}})]);
+}
+function nowNext(){
+ const n=new Date(),nm=n.getHours()*60+n.getMinutes(),ti=(n.getDay()+6)%7,w0=wkKey(0),w1=wkKey(1);
+ const abs=b=>(b.wk===w1?7:0)*1440+b.day*1440+b.s,absE=b=>(b.wk===w1?7:0)*1440+b.day*1440+b.e;
+ const now=ti*1440+nm;
+ const list=bookings.filter(b=>b.res===res&&(b.wk===w0||b.wk===w1)).sort((a,b)=>abs(a)-abs(b));
+ return {cur:list.find(b=>abs(b)<=now&&now<absE(b))||null,nxt:list.find(b=>abs(b)>now)||null,list,nm,ti,abs}}
+function nextFree(i){
+ for(let d=0;d<=13-i.ti;d++){const ad=i.ti+d,wd=ad%7,wo=ad>=7?1:0,wk=wkKey(wo);
+  for(let h=(d===0?Math.ceil(i.nm/60):0);h<24;h++){const s=h*60,e=s+60;
+   if(!i.list.some(b=>b.wk===wk&&b.day===wd&&b.s<e&&s<b.e))return{off:wo,day:wd,h,d}}}
+ return null}
+function heroNode(){
+ const i=nowNext(),cur=i.cur,nxt=i.nxt,nf=nextFree(i),used=!!cur;
+ const dl=(dd,wd)=>dd===0?"":(dd===1?t("tomorrow"):DN[wd])+" ";
+ const person=b=>{const ad=Math.floor(i.abs(b)/1440);return el("button",{class:"who2",onclick:()=>detail(b)},[el("span",{class:"nm2",textContent:b.name+" · "+b.room}),el("span",{class:"tm",textContent:dl(ad-i.ti,ad%7)+fm(b.s)+"–"+fm(b.e)})])};
+ return el("section",{class:"hero"},[
+  el("div",{class:"hh"},[el("span",{class:"hic "+(used?"use":"fre")},[ic(icn(res))]),el("div",{class:"ht"},[el("span",{class:"hn",textContent:rName(res)}),el("span",{class:"hs "+(used?"use":"fre"),textContent:t(used?"inuse":"freenow")})])]),
+  el("div",{class:"nn"},[
+   el("div",{class:"nc"},[el("span",{class:"k",textContent:t("nowL")}),cur?person(cur):el("span",{class:"v",textContent:t("freenow")})]),
+   el("div",{class:"nc"},[el("span",{class:"k",textContent:t("nextL")}),nxt?person(nxt):el("span",{class:"v",textContent:t("nonext")})])]),
+  el("div",{class:"nf"},[el("span",{class:"k",textContent:t("nextfree")}),el("span",{class:"big",textContent:nf?dl(nf.d,nf.day)+fm(nf.h*60)+" – "+fm(nf.h*60+60):t("noslot")})]),
+  el("button",{class:"pri wide2",disabled:!nf,onclick:()=>{off=nf.off;day=nf.day;needScroll=true;render();book(nf.h*60,nf.h*60+60)}},[ic("bolt"),t("booknext")])]);
 }
 function render(){
  const root=$("app");root.textContent="";
@@ -227,17 +283,19 @@ function render(){
  if(err)main.append(el("div",{class:"banner",textContent:err}));
  else if(ready&&!canWrite)main.append(el("div",{class:"banner",textContent:t("viewonly")}));
  const todayIdx=(new Date().getDay()+6)%7;
+ main.append(heroNode());
  main.append(el("div",{class:"scroll"},RES.map(r=>el("button",{class:"chip"+(r[0]===res?" act":""),onclick:()=>{res=r[0];render()}},[ic(r[1]),t("r_"+r[0])]))));
  main.append(el("section",{},[
   el("div",{class:"seg2"},[0,1].map(o=>el("button",{class:o===off?"act":"",textContent:t(o?"nextw":"thisw"),onclick:()=>{off=o;day=o?0:todayIdx;needScroll=true;render()}}))),
   el("div",{class:"scroll"},DN.map((n,i)=>{const dd=dayDate(off,i),past=isPast(off,i,1440);
    return el("button",{class:"chip"+(i===day?" act":"")+(past?" dis":""),disabled:past,onclick:()=>{day=i;needScroll=true;render()}},[el("span",{textContent:n+" "+dd.getDate()+(off===0&&i===todayIdx?" · "+t("today"):"")})])}))]));
+ {const d0=dayDate(off,day);main.append(el("h2",{class:"dayh",textContent:DN[day]+" "+d0.getDate()+" "+mon(d0)}))}
  main.append(el("div",{class:"legend"},[el("div",{class:"lg"},[
    el("span",{},[el("i",{style:"background:var(--dotfree)"}),t("free")]),el("span",{},[el("i",{style:"background:var(--bookbd)"}),t("booked")]),el("span",{},[el("i",{style:"background:var(--pri)"}),t("yours")])]),
   el("button",{class:"pri",onclick:()=>(me?custom():askMe(()=>custom()))},[ic("add"),t("custom").replace(/^\+\s*/,"")])]));
  const wk0=wkKey(off);
  const mine=bookings.filter(b=>b.res===res&&b.wk===wk0&&b.day===day).sort((a,b)=>a.s-b.s);
- const tl=el("section",{class:"tl"});
+ const tl=el("section",{class:"tl tlc"});
  for(let h=H0;h<H1;h++){
   const hs=h*60,he=hs+60,past=isPast(off,day,he);
   const tr=el("div",{class:"track"+(past?" past":"")});
@@ -260,6 +318,7 @@ function render(){
  if(location.hash==="#admin"&&uid)main.append(el("div",{class:"note",textContent:"Admin ID: "+uid}));
 }
 render();
+setInterval(()=>{const h=document.querySelector(".hero");if(h)h.replaceWith(heroNode())},60000);
 (async()=>{
  if(firebaseConfig.apiKey.startsWith("PASTE")){err="Setup needed: paste your Firebase config into the file.";render();return}
  try{
