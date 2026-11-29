@@ -107,7 +107,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-colo
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,query,where,onSnapshot,doc,getDoc,setDoc,deleteDoc,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,collection,query,where,onSnapshot,doc,getDoc,getDocs,setDoc,deleteDoc,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCt_TqW5a8fLLONde8z1fOk_lzNzqGUt1g",authDomain:"hostel-bookings-carli.firebaseapp.com",projectId:"hostel-bookings-carli",appId:"1:408029429118:web:61513dac11ac821969472f"};
 let fdb;
 const RES=[["oven","microwave"],["wash","local_laundry_service"],["dryer","air"],["tv","tv"],["study","menu_book"]];
@@ -146,7 +146,7 @@ it:{title:"Prenotazioni",nowL:"Adesso",nextL:"Dopo",freenow:"Libero ora",inuse:"
  custh:"Orario personalizzato",from:"Dalle",to:"Alle",book:"Prenota",viewonly:"Solo lettura: puoi vedere le prenotazioni ma non farne.",
  connprob:c=>"Problema di connessione ("+c+")",connfail:c=>"Impossibile connettersi ("+c+")."}};
 const t=(k,...a)=>{const v=L[lang][k];return typeof v==="function"?v(...a):v};
-function setLang(l){lang=l;DN=DNS[l];try{localStorage.setItem("hostel_lang",l)}catch(e){}document.documentElement.lang=l;render()}
+function setLang(l){document.querySelectorAll(".ov").forEach(o=>o.remove());lang=l;DN=DNS[l];try{localStorage.setItem("hostel_lang",l)}catch(e){}document.documentElement.lang=l;render()}
 document.documentElement.lang=lang;
 
 let res="oven",off=0,day=(new Date().getDay()+6)%7,bookings=[],db=null,uid=null,canWrite=false,isAdmin=false,ready=false,err="",me=null;
@@ -204,6 +204,7 @@ async function book(s,e){
  }catch(x){toast(t("cantbook",x.code||"error"))}
 }
 
+async function cleanup(){try{const sn=await getDocs(query(collection(fdb,"bookings"),where("wk","<",wkKey(0))));let n=0;for(const d of sn.docs){if(n++>=300)break;await deleteDoc(doc(fdb,"bookings",d.id))}}catch(e){}}
 async function bookNight(s,e){
  if(!canWrite){toast(t("notconn"));return}
  if(!me){askMe(()=>bookNight(s,e));return}
@@ -304,8 +305,9 @@ function render(){
   inH.forEach(b=>{const a=Math.max(b.s,hs),z=Math.min(b.e,he),w=(z-a)/60,own=uid&&b.uid===uid;
    const sg=el("div",{class:"seg "+(own?"me":"oth")+(w>=.7?" wide":""),title:b.name+" · "+t("roomw")+" "+b.room+" · "+fm(b.s)+"–"+fm(b.e),onclick:ev=>{ev.stopPropagation();detail(b)}},[el("span",{class:"nm",textContent:b.name+" · "+b.room})]);
    if(b.s>=hs&&w>=.4)sg.append(el("span",{class:"tm",textContent:fm(b.s)+"–"+fm(b.e)}));
+   sg.setAttribute("role","button");sg.tabIndex=0;sg.setAttribute("aria-label",sg.title);sg.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ev.stopPropagation();detail(b)}};
    sg.style.left=((a-hs)/60*100)+"%";sg.style.width=(w*100)+"%";tr.append(sg)});
-  if(!past)tr.onclick=()=>{inH.length?(me?custom(hs,he):askMe(()=>custom(hs,he))):book(hs,he)};
+  if(!past){tr.onclick=()=>{inH.length?(me?custom(hs,he):askMe(()=>custom(hs,he))):book(hs,he)};tr.setAttribute("role","button");tr.tabIndex=0;tr.setAttribute("aria-label",fm(hs)+"–"+fm(he)+" "+t("freehint"));tr.onkeydown=ev=>{if(ev.target===tr&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();tr.onclick()}}}
   const rw=el("div",{class:"row"},[el("div",{class:"lbl",textContent:fm(hs)}),tr]);rw.dataset.h=h;tl.append(rw);
  }
  main.append(tl);
@@ -326,6 +328,7 @@ setInterval(()=>{if(wkKey(0)!==wkAtLoad){location.reload();return}const h=docume
   const app=initializeApp(firebaseConfig);fdb=getFirestore(app);
   uid=(await signInAnonymously(getAuth(app))).user.uid;
   try{isAdmin=(await getDoc(doc(fdb,"admins",uid))).exists()}catch(e){}
+  if(isAdmin)cleanup();
   canWrite=true;
   onSnapshot(query(collection(fdb,"bookings"),where("wk","in",[wkKey(0),wkKey(1)])),
    sn=>{ready=true;err="";bookings=sn.docs.map(d=>({id:d.id,...d.data()}));render()},
